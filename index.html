@@ -37,7 +37,7 @@ document.head.prepend(style);
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:linear-gradient(180deg,#fff6f0 0%,#fdf0ec 42%,#fff8f3 100%);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;
-padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
+padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));-webkit-font-smoothing:antialiased}
 .num{font-family:"Archivo","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .up{color:var(--up)}.down{color:var(--down)}
 .wrap{max-width:1060px;margin:0 auto;padding:0 16px 56px}
@@ -293,6 +293,13 @@ html[data-hatch-size="large"] .widget .w-verdict{font-size:48px;line-height:52px
 html[data-hatch-size="large"] .widget .w-line{font-size:15px;line-height:22px}
 html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{color:var(--ink);text-align:center;align-items:center;padding:24px}
 html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-line{color:var(--mut)}
+.refresh-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;align-items:center;gap:12px;width:min(560px,calc(100vw - 24px));background:rgba(255,253,251,.96);border:1px solid #eec3cd;border-radius:22px;padding:8px 8px 8px 18px;box-shadow:0 14px 36px -14px rgba(122,64,74,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.refresh-bar .rb-meta{flex:1 1 auto;min-width:0;font-size:12.5px;line-height:1.5;color:var(--mut);font-weight:700}
+.refresh-bar .rb-meta b{color:var(--ink);white-space:nowrap}
+.refresh-btn{flex:none;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;border-radius:16px;padding:12px 20px;min-height:48px;background:var(--accent);color:#fff;white-space:nowrap;box-shadow:0 10px 22px -12px rgba(201,79,109,.8)}
+.refresh-btn:active{transform:scale(.98)}
+html[data-hatch-view="widget"] .refresh-bar{display:none}
+@media(max-width:560px){.refresh-bar{gap:8px;padding:7px 7px 7px 14px;border-radius:20px}.refresh-bar .rb-meta{font-size:11.5px;line-height:1.45}.refresh-btn{font-size:14px;padding:11px 14px;border-radius:14px}}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mut)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 </style>
@@ -302,7 +309,7 @@ html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-lin
 <section class="widget" aria-label="今日財務大方向">
   <div class="w-tag">苓苓的財商基地 · 每日股市大方向 12/16</div>
   <div class="w-verdict">今日偏<em>空</em></div>
-  <div class="w-line">夜盤 35,788，今日結算守 36,000。</div>
+  <div class="w-line">台指期結算日，先守 36,000 點。</div>
   <div class="w-rows">
     <div class="w-row"><span>加權指數</span><b class="num down">36,102 ▼2.50%</b></div>
     <div class="w-row"><span>那斯達克</span><b class="num down">23,106 ▼0.87%</b></div>
@@ -315,7 +322,7 @@ html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-lin
 <div class="hero-in">
 <div class="toprow">
 <div class="brand">苓苓的財商基地 · 每日股市<span>大方向</span></div>
-<div class="datetag">資料時間：2026/12/16（三）美股 12/15 收盤後更新 · 台股 12/15 收盤 · 台指期 12/15 夜盤收盤</div>
+<div class="datetag">資料時間：2026-12-16 05:25（台北時間）更新 · 美股 12/15 定版收盤 · 台股 12/15 收盤（12/16 尚未開盤）</div>
 </div>
 
 <div class="light-row">
@@ -328,7 +335,7 @@ html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-lin
 </div>
 </div>
 
-<p class="oneline">美股連兩日早盤反彈、尾盤賣壓擴大，道瓊連跌 5 日並轉為今年以來負報酬；台股 12/15 已先跌 <b>926 點</b>守 36,000 點，台指期夜盤收 <b>35,788 點</b>再跌 196 點。今日 12/16 為台指期結算日，先看 36,000 點與台積電 2,000 元能否守住，<b>不要急著把反彈當反轉。</b></p>
+<p class="oneline">美股連續第二天早盤反彈、尾盤賣壓擴大，核心 PPI 偏熱＋紐約聯準銀行總裁 Williams 明示明年可能再緊縮，壓過甲骨文財報利多；道瓊連跌 5 日並轉為今年以來負報酬。台股 12/15 已跌 <b>926 點</b>守 36,000 點，今晚美股再跌，台股開盤前壓力仍在；今天 12/16 是台指期結算日，先看 <b>36,000 點</b>與台積電 <b>2,000 元</b>能否守住，<b>不要急著把反彈當反轉。</b></p>
 <div class="positioning"><span>我不報明牌，只是想給大家好用的工具 —</span><span>每天整理大方向重點，資訊整理、非投資建議</span></div>
 
 <div class="meter" aria-label="方向強度：偏空，16 分">
@@ -347,7 +354,7 @@ html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-lin
 <div class="tk"><small>加權指數 · 台股</small><b class="num">36,102</b><span class="down num">▼ 2.50%</span></div>
 <div class="tk"><small>那斯達克 · 美股</small><b class="num">23,106</b><span class="down num">▼ 0.87%</span></div>
 <div class="tk"><small>費城半導體</small><b class="num">約 8,840</b><span class="down num">▼ 約 0.5%</span></div>
-<div class="tk"><small>VIX 恐慌指數</small><b class="num">25.14</b><span class="up num">▲ 2.15%</span></div>
+<div class="tk"><small>VIX 恐慌指數</small><b class="num">25.26</b><span class="up num">▲ 0.65</span></div>
 </div>
 </div>
 </header>
@@ -364,12 +371,12 @@ html[data-hatch-size="watch"] .w-line,html[data-hatch-size="watch_round"] .w-lin
 <div class="overview" aria-label="八大指標總覽">
 <a class="ov key" href="#tw"><small>加權指數 <i>台股</i></small><b class="num">36,102</b><span class="down num">▼ 926 點 · -2.50%</span></a>
 <a class="ov" href="#tw"><small>櫃買指數 <i>台股</i></small><b class="num">280.77</b><span class="down num">▼ 6.21 點 · -2.16%</span></a>
-<a class="ov" href="#tw"><small>台指期夜盤 <i>期貨</i></small><b class="num">35,788</b><span class="down num">▼ 196 點 · -0.54%</span></a>
+<a class="ov" href="#tw"><small>台指期夜盤 <i>期貨</i></small><b class="num">定版未取得</b><span class="num">晚間約 36,074 點</span></a>
 <a class="ov key" href="#us"><small>那斯達克 <i>美股</i></small><b class="num">23,106</b><span class="down num">▼ 202 點 · -0.87%</span></a>
 <a class="ov" href="#us"><small>道瓊工業 <i>美股</i></small><b class="num">47,714</b><span class="down num">▼ 786 點 · -1.62%</span></a>
 <a class="ov" href="#us"><small>S&amp;P 500 <i>美股</i></small><b class="num">6,893</b><span class="down num">▼ 91 點 · -1.30%</span></a>
 <a class="ov" href="#us"><small>費城半導體 <i>美股</i></small><b class="num">約 8,840</b><span class="down num">▼ 約 0.5%</span></a>
-<a class="ov" href="#us"><small>羅素 2000 <i>美股</i></small><b class="num">約 2,593</b><span class="down num">▼ 約 1.1%</span></a>
+<a class="ov" href="#us"><small>羅素 2000 <i>美股</i></small><b class="num">2,585.55</b><span class="down num">▼ 1.34%</span></a>
 </div>
 </section>
 
@@ -392,97 +399,97 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 
 <!-- 台股 -->
 <section id="tw">
-<div class="sec-head"><h2>台股</h2><p>12/15 收盤 · 成交值 6,020 億元 · 上漲 410 家 / 下跌 1,504 家</p></div>
+<div class="sec-head"><h2>台股</h2><p>12/15 最近交易日收盤（12/16 尚未開盤）· 成交金額 6,019.83 億元</p></div>
 <div class="grid c2">
 <article class="card hero-card">
-<div class="label">加權指數 <span class="when">盤中一度跌破 36,000</span></div>
-<div class="big num">36,102</div>
+<div class="label">加權指數 <span class="when">12/15 收盤</span></div>
+<div class="big num">36,102.06</div>
 <div class="delta down num">▼ 926.11 點（-2.50%）</div>
-<p class="note">開低走低，收 11/23 以來新低。台積電收 2,000 元（-2.44%），勉強守住整數關卡。</p>
+<p class="note">台積電 2,000 元（-2.44%）、鴻海 206 元（-1.44%）、聯發科 3,355 元（-2.75%）、台達電 919 元（-2.23%）、日月光投控 482.5 元（-4.27%）。</p>
 </article>
 <article class="card">
 <div class="label">櫃買指數 <span class="when">中小型股</span></div>
 <div class="big num">280.77</div>
 <div class="delta down num">▼ 6.21 點（-2.16%）</div>
-<p class="note">連跌三天、回到 280 附近，賣壓已從權值股擴散到中小型股。</p>
+<p class="note">12/15 收盤，中小型股同步走弱，賣壓不只在權值股。</p>
 </article>
 <article class="card">
-<div class="label">台指期夜盤 <span class="when">12/15 夜盤收盤 · 期交所定版</span></div>
-<div class="big num">35,788</div>
-<div class="delta down num">▼ 196 點（-0.54%）</div>
-<p class="note">夜盤高 36,448、低 35,730，成交量 31,316 口。今日 12/16 為台指期結算日，先看 36,000 點能否守住。</p>
+<div class="label">台指期夜盤 <span class="when">12/15 夜盤 · 定版未取得</span></div>
+<div class="big num">約 36,074</div>
+<div class="delta up num">晚間約 +90 點（較日盤 35,967）</div>
+<p class="note">夜盤定版收盤公開來源未取得，不編造收盤點位；已驗證盤中區間 35,730–36,448，晚間約 36,074 點。今日 12/16 為台指期結算日，先看 36,000 點能否守住。</p>
 </article>
 <article class="card">
-<div class="label">美元兌台幣 <span class="when">12/15 收盤</span></div>
-<div class="big num">33.118</div>
-<div class="delta down num">台幣貶值 7.8 分</div>
-<p class="note">盤中最弱觸及 33.18、逼近近一年低點，資金外流壓力未解。</p>
+<div class="label">美元兌台幣 <span class="when">12/15 盤中</span></div>
+<div class="big num">約 33.16–33.18</div>
+<div class="delta down num">台幣偏弱</div>
+<p class="note">12/15 盤中弱至 33.18 附近，資金面壓力仍在。</p>
 </article>
 </div>
 </section>
 
 <!-- 法人 -->
 <section id="flow">
-<div class="sec-head"><h2>三大法人</h2><p>12/15 合計賣超 298.4 億元 — 賣最兇的不是外資</p></div>
+<div class="sec-head"><h2>三大法人</h2><p>12/15 合計賣超 298.43 億元</p></div>
 <div class="card flow">
 <div class="flow-row">
 <div class="who">投信</div>
 <div class="flow-track"><i style="right:0;width:100%;background:var(--down)"></i></div>
-<div class="flow-val down num">賣超 214.0 億</div>
-<div class="flow-sub">史上單日最大賣超（2004 年有統計以來），法人研判與 ETF 贖回變現有關</div>
+<div class="flow-val down num">賣超 213.99 億</div>
+<div class="flow-sub">三大法人中賣超金額最大</div>
 </div>
 <div class="flow-row">
 <div class="who">外資</div>
 <div class="flow-track"><i style="right:0;width:42%;background:var(--down)"></i></div>
-<div class="flow-val down num">賣超 89.8 億</div>
-<div class="flow-sub">由買轉賣；期貨淨空單再增 1,497 口至 93,429 口，避險心態濃</div>
+<div class="flow-val down num">賣超 89.77 億</div>
+<div class="flow-sub">外資台指期淨空單 93,429 口，避險心態濃</div>
 </div>
 <div class="flow-row">
 <div class="who">自營商</div>
 <div class="flow-track"><i style="left:0;width:4%;background:var(--up)"></i></div>
-<div class="flow-val up num">買超 5.3 億</div>
-<div class="flow-sub">自行買賣買超 7.2 億、避險賣超 1.9 億，力道遠不及賣方</div>
+<div class="flow-val up num">買超 5.33 億</div>
+<div class="flow-sub">力道遠不及賣方</div>
 </div>
 </div>
 </section>
 
 <!-- 美股 -->
 <section id="us">
-<div class="sec-head"><h2>美股大指標</h2><p>12/15 收盤 · 連兩日早盤反彈、尾盤賣壓擴大</p></div>
+<div class="sec-head"><h2>美股大指標</h2><p>12/15 定版收盤 · 連續第二天早盤反彈、尾盤賣壓擴大</p></div>
 <div class="grid c2">
 <article class="card hero-card span2">
 <div class="label">那斯達克 Nasdaq <span class="when">科技股風向球 · 蘋果、輝達、微軟都在這裡</span></div>
 <div class="big num">23,106.43</div>
 <div class="delta down num">▼ 202.32 點（-0.87%）</div>
-<p class="note">核心 PPI 偏熱，加上 Fed 官員示警明年可能再緊縮，壓過甲骨文財報利多；早盤反彈守不住，尾盤賣壓擴大。</p>
+<p class="note">今年以來約 -0.6%。核心 PPI 偏熱＋紐約聯準銀行總裁 Williams 明示明年可能再緊縮，壓過甲骨文財報利多。</p>
 </article>
 <article class="card"><div class="label">道瓊工業 <span class="when">藍籌股</span></div><div class="big num">47,713.51</div>
 <div class="delta down num">▼ 786.04 點（-1.62%）</div>
-<p class="note">連跌 5 日，並轉為今年以來負報酬。</p></article>
-<article class="card"><div class="label">S&amp;P 500 <span class="when">美股大盤</span></div><div class="big num">6,893.47</div>
-<div class="delta down num">▼ 91.11 點（-1.30%）</div>
-<p class="note">連兩日收在 7,000 點下方；需收回 7,000 點，風險偏好才算修復。</p></article>
+<p class="note">連跌 5 日，今年以來約 -0.7%，轉為負報酬。</p></article>
+<article class="card"><div class="label">S&amp;P 500 <span class="when">美股大盤</span></div><div class="big num">6,893.46</div>
+<div class="delta down num">▼ 91.12 點（-1.30%）</div>
+<p class="note">連續兩日收在 7,000 點下方；需收回 7,000 點，風險偏好才算修復。</p></article>
 <article class="card"><div class="label">費城半導體 SOX <span class="when">與台股連動最深</span></div><div class="big num">約 8,840</div>
 <div class="delta down num">▼ 約 0.5%</div>
 <p class="note">12/15 收盤前最後讀值（約值）；半導體仍偏弱，台股電子股先看台積電 2,000 元能否守住。</p></article>
-<article class="card"><div class="label">羅素 2000 <span class="when">小型股 · 美國內需溫度</span></div><div class="big num">約 2,593</div>
-<div class="delta down num">▼ 約 1.1%</div>
-<p class="note">小型股對利率最敏感，Fed 再緊縮的示警讓借貸成本壓力延續。</p></article>
+<article class="card"><div class="label">羅素 2000 <span class="when">小型股 · 美國內需溫度</span></div><div class="big num">2,585.55</div>
+<div class="delta down num">▼ 1.34%</div>
+<p class="note">小型股對利率最敏感，再緊縮的示警讓借貸成本壓力延續。</p></article>
 </div>
 </section>
 
 <!-- 指標 -->
 <section id="ind">
-<div class="sec-head"><h2>關鍵指標</h2><p>12/15 數據 · VIX 高於 20、避險需求未退，美元處約 21 個月高位附近</p></div>
+<div class="sec-head"><h2>關鍵指標</h2><p>12/15 數據 · VIX 明顯高於 20，美元約 21 個月高位附近</p></div>
 <div class="grid c3">
-<article class="card"><div class="label">VIX 恐慌指數</div><div class="big num">25.14</div>
-<div class="delta up num">▲ 2.15%</div><p class="note">高於 20，避險需求未退；需跌破約 21 並朝 20 靠攏，風險偏好才算修復。</p></article>
+<article class="card"><div class="label">VIX 恐慌指數</div><div class="big num">25.26</div>
+<div class="delta up num">▲ 0.65</div><p class="note">仍明顯高於 20，避險需求未退；需跌破約 21 並朝 20 靠攏，風險偏好才算修復。</p></article>
 <article class="card"><div class="label">美元指數 DXY</div><div class="big num">約 105.9</div>
-<div class="delta up num">約 21 個月高位附近</div><p class="note">美元偏強，對台股等新興市場資金不利。</p></article>
+<div class="delta up num">約 21 個月高位附近</div><p class="note">12/14 收 105.91，約 21 個月高位附近；美元偏強，對台股等新興市場資金不利。</p></article>
 <article class="card"><div class="label">美債 2 年殖利率</div><div class="big num">約 4.68%</div>
 <div class="delta up num">水準仍高</div><p class="note">短端利率居高不下，反映市場對 Fed 緊縮路徑的戒心。</p></article>
-<article class="card"><div class="label">美債 10 年殖利率</div><div class="big num">約 4.83%</div>
-<div class="delta down num">▼ 約 2bp</div><p class="note">較前日小幅回落，但水準仍高；4.85–4.93% 仍是估值壓力帶。</p></article>
+<article class="card"><div class="label">美債 10 年殖利率</div><div class="big num">4.839%</div>
+<div class="delta down num">▼ 2bp</div><p class="note">小幅回落但水準仍高；4.85–4.93% 區間仍是估值壓力帶。</p></article>
 <article class="card"><div class="label">黃金期貨</div><div class="big num">約 $3,730</div>
 <div class="delta up num">▲ 約 1.1%</div><p class="note">每盎司約 3,730 美元，避險買盤回流。</p></article>
 <article class="card"><div class="label">WTI 原油</div><div class="big num">約 $75.83</div>
@@ -502,7 +509,7 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <div class="ladder">
 <div class="rung"><div><span class="lv num">37,000 – 37,028</span><small>上方套牢賣壓區</small></div><span class="tag tag-r">壓力</span></div>
 <div class="rung"><div><span class="lv num">36,681</span><small>第一道壓力；站回 5 日均線才談止跌</small></div><span class="tag tag-r">壓力</span></div>
-<div class="rung now"><div><span class="lv num">36,102</span><small>12/15 收盤（台指期夜盤收 35,788）</small></div><span class="tag tag-now">現在</span></div>
+<div class="rung now"><div><span class="lv num">36,102</span><small>12/15 收盤（台指期夜盤定版未取得，晚間約 36,074）</small></div><span class="tag tag-now">現在</span></div>
 <div class="rung"><div><span class="lv num">35,980 – 36,000</span><small>第一道支撐，今日結算日先看這裡</small></div><span class="tag tag-s">支撐</span></div>
 <div class="rung"><div><span class="lv num">35,442</span><small>波段低點；跌破代表回檔升級</small></div><span class="tag tag-s">支撐</span></div>
 </div>
@@ -513,10 +520,10 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <section id="why">
 <div class="sec-head"><h2>為什麼今天偏空？</h2><p>防守優先 — 五個訊號，四個讓市場降溫</p></div>
 <div class="why"><ul>
-<li><span class="dot dot-d" aria-hidden="true"></span><b>美股尾盤賣壓</b>：連兩日早盤反彈、尾盤賣壓擴大；核心 PPI 偏熱＋Fed 官員示警明年可能再緊縮，壓過甲骨文財報利多，道瓊連跌 5 日並轉為今年以來負報酬。</li>
-<li><span class="dot dot-d" aria-hidden="true"></span><b>台股先跌、夜盤續弱</b>：12/15 跌 926 點守 36,000 點，台指期夜盤收 35,788 點再跌 196 點；今日 12/16 為結算日，先看 36,000 點與台積電 2,000 元能否守住。</li>
-<li><span class="dot dot-d" aria-hidden="true"></span><b>法人資金流出</b>：12/15 三大法人合計賣超 298.4 億元（投信賣超 213.99 億、外資賣超 89.77 億、自營商買超 5.33 億），外資台指期淨空單 93,429 口。</li>
-<li><span class="dot dot-d" aria-hidden="true"></span><b>恐慌與美元</b>：VIX 升至 25.14、高於 20，美元指數約 105.9 處約 21 個月高位附近，美元兌台幣收 33.118、台幣貶 7.8 分。</li>
+<li><span class="dot dot-d" aria-hidden="true"></span><b>美股尾盤賣壓</b>：連續第二天早盤反彈、尾盤賣壓擴大；核心 PPI 偏熱＋紐約聯準銀行總裁 Williams 明示明年可能再緊縮，壓過甲骨文財報利多，道瓊連跌 5 日並轉為今年以來負報酬。</li>
+<li><span class="dot dot-d" aria-hidden="true"></span><b>台股開盤前壓力仍在</b>：12/15 跌 926 點守 36,000 點，今晚美股再跌；台指期夜盤定版未取得（盤中區間 35,730–36,448，晚間約 36,074 點）。今日 12/16 為結算日，先看 36,000 點與台積電 2,000 元能否守住。</li>
+<li><span class="dot dot-d" aria-hidden="true"></span><b>法人資金流出</b>：12/15 三大法人合計賣超 298.43 億元（外資賣超 89.77 億、投信賣超 213.99 億、自營商買超 5.33 億），外資台指期淨空單 93,429 口。</li>
+<li><span class="dot dot-d" aria-hidden="true"></span><b>恐慌與美元</b>：VIX 25.26（+0.65）、仍明顯高於 20，美元指數約 105.9 處約 21 個月高位附近，新台幣約 33.16–33.18 元。</li>
 <li><span class="dot dot-a" aria-hidden="true"></span><b>唯一緩衝</b>：甲骨文財報利多一度支撐早盤反彈、台積電守住 2,000 元；但反彈守不住尾盤，就還不能當反轉。</li>
 </ul></div>
 </section>
@@ -526,26 +533,23 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <div class="sec-head"><h2>本週重要事件</h2><p>只列日期已確定、會影響大方向的重要指標（台北時間，附市場預期）</p></div>
 <div class="events">
 <div class="ev"><div class="d"><b class="num">12/16</b><span>週三</span></div>
-<div><h3>台指期結算日 <span class="hot">· 今日最關鍵</span></h3>
-<p>13:30 前後結算窗口波動可能放大；外資台指期淨空單 93,429 口，先看 36,000 點能否守住。</p></div></div>
+<div><h3>台指期 12 月合約結算日 <span class="hot">· 今日最關鍵</span></h3>
+<p>13:30 前後結算窗口波動可能放大，先看 36,000 點與台積電 2,000 元能否守住。</p></div></div>
 <div class="ev"><div class="d"><b class="num">12/16</b><span>週三 21:30</span></div>
 <div><h3>美國 11 月零售銷售</h3>
 <p>市場預期月增約 0.0%（前值 +0.2%）；同日 S&amp;P 全球 PMI 初值、VIX 12 月期貨到期。</p></div></div>
 <div class="ev"><div class="d"><b class="num">12/17</b><span>週四</span></div>
 <div><h3>台灣央行第 4 季理監事會</h3>
-<p>市場預期升息半碼（重貼現率現為 2%），牽動台幣、房貸與金融股。</p></div></div>
+<p>市場預期升息半碼（重貼現率現為 2%）。</p></div></div>
 <div class="ev"><div class="d"><b class="num">12/17</b><span>週四 21:15</span></div>
 <div><h3>歐洲央行利率決議</h3>
-<p>市場預期升息 1 碼至存款利率 2.75%。</p></div></div>
+<p>市場預期升息 1 碼至存款利率 2.75%；同日英國央行決議，預期升至 4.25%。</p></div></div>
 <div class="ev"><div class="d"><b class="num">12/17</b><span>週四</span></div>
-<div><h3>英國央行利率決議</h3>
-<p>市場預期升至 4.25%；全球資金成本是否再墊高，看這一天。</p></div></div>
-<div class="ev"><div class="d"><b class="num">12/17</b><span>週四盤後</span></div>
-<div><h3>美光與 Nike 財報</h3>
-<p>美股盤後公布，台北時間 12/18 清晨出爐；美光展望牽動台股記憶體與 AI 供應鏈。</p></div></div>
+<div><h3>美國 11 月進出口物價 · 美光與 Nike 財報</h3>
+<p>美光與 Nike 財報為美股週四盤後（台北週五清晨）。</p></div></div>
 <div class="ev"><div class="d"><b class="num">12/18</b><span>週五</span></div>
-<div><h3>日本央行利率決議</h3>
-<p>市場預期升息 1 碼至約 1.5%；同日大型 ETF 換股生效，留意尾盤量能與成分股異動。</p></div></div>
+<div><h3>日銀利率決議 · 美股四巫日</h3>
+<p>市場預期日銀升息 1 碼至約 1.5%；同日富時台灣指數調整盤後生效。</p></div></div>
 </div>
 <p class="note" style="margin-top:12px">事件日期為各央行與官方公布行程、公司財報行程；「市場預期」為公布前共識，實際結果以公布為準。</p>
 </section>
@@ -567,13 +571,13 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <section id="actions">
 <div class="sec-head"><h2>今日財務行動</h2><p>偏空、防守優先的日子，先做這 3 件規劃的事，不用盯著盤面做決定</p></div>
 <div class="action-grid">
-<article class="action-card"><div class="step num">1</div><h3>守現金、不追高</h3>
-<p>反彈還不等於反轉，結算日波動又大；先守住現金與原訂紀律，不因為早盤反彈就急著加碼追高，等方向站穩再說。</p></article>
+<article class="action-card"><div class="step num">1</div><h3>守現金、不追高、不攤平</h3>
+<p>防守優先：先守住現金水位與預備金，不追開高、不攤平加碼還沒止穩的權值股；已有部位先想好停損／減碼價位，槓桿部位主動降槓桿。</p></article>
 <article class="action-card"><div class="step num">2</div><h3>檢查緊急預備金有幾個月</h3>
-<p>收入突然中斷時，存款能撐多久？先把這個數字算清楚，心就先穩一半。可先以 3 個月、6 個月或一年以上為目標（請依照自己的每月支出計算）。</p>
+<p>收入突然中斷時，存款能撐多久？檢查緊急預備金是否足夠，以 3 個月、6 個月或一年以上為目標（請依照自己的每月支出計算），心就先穩一半。</p>
 <p style="margin-top:12px"><a href="#reserve">用下方小工具算一次 →</a></p></article>
 <article class="action-card"><div class="step num">3</div><h3>檢查保障缺口</h3>
-<p>市場波動提醒我們一件事：真正會打亂財務的，往往不是跌一天，而是生病、意外或收入中斷。檢查四種保障缺哪一塊。</p>
+<p>市場波動提醒我們：真正會打亂財務的，往往不是跌一天，而是生病、意外或收入中斷。檢查保障缺口（醫療、失能、壽險）是否補齊；長線用分批定額與再平衡取代單筆押注。</p>
 <p style="margin-top:12px"><a href="#checkup">做保障缺口快篩 →</a></p></article>
 </div>
 <p class="note">方向轉強、市場偏多時，這裡會換成另一組行動：檢查保障額度有沒有跟上資產成長、資產配置要不要再平衡、別因為氣氛熱就追高。方向不同，規劃動作也不同。</p>
@@ -627,15 +631,23 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 </div>
 
 <footer>
-資料來源：中央社、經濟日報、工商時報、期交所夜盤行情、Yahoo Finance/Reuters（經 First Feed News 收盤報導）、Finnhub 收盤報價、Cboe（VIX）。資料時間：2026/12/16（三）美股 12/15 收盤後更新 · 台股 12/15 收盤 · 台指期 12/15 夜盤收盤；「我的資產追蹤」為台股12/15收盤、美股12/15收盤快照。
+資料來源：公開市場收盤報導與報價（美股 12/15 定版收盤、台股 12/15 收盤；台指期 12/15 夜盤定版收盤公開來源未取得，僅列已驗證盤中區間與晚間約值）。資料時間：2026-12-16 05:25（台北時間）更新；「我的資產追蹤」為台股 12/15 收盤、美股 12/15 收盤快照。
 本頁由苓苓的財商基地整理：我不報明牌，只是想給大家好用的工具，不建議買賣個股。本頁為公開資訊整理，<b>非投資建議</b>，不保證獲利；保障與資產配置請依個人狀況評估，數字為每日快照，非盤中即時行情。
 </footer>
 </div>
 
+<div class="refresh-bar" role="region" aria-label="更新資料">
+<div class="rb-meta">目前資料：<b>2026-12-16 05:25</b>（台北時間）<br>每天收盤自動更新</div>
+<button class="refresh-btn" id="refreshBtn" type="button">更新到最新收盤</button>
+</div>
+
 <script>
+document.getElementById('refreshBtn').addEventListener('click', function () {
+location.search = '?t=' + Date.now().toString();
+});
 document.getElementById('copyBtn').addEventListener('click', function () {
 var text = '每日股市大方向：偏空、防守優先（方向強度 16/100）\n' +
-'今日重點：美股連兩日尾盤賣壓擴大，那斯達克收 23,106 點（-0.87%）、道瓊連跌 5 日（-1.62%），VIX 升至 25.14；台股 12/15 跌 926 點守 36,000 點，台指期夜盤收 35,788 點。今日 12/16 台指期結算，先看 36,000 點與台積電 2,000 元能否守住，不要急著把反彈當反轉。\n' +
+'今日重點：美股連續第二天早盤反彈、尾盤賣壓擴大，那斯達克收 23,106.43 點（-0.87%）、道瓊連跌 5 日（-1.62%），VIX 25.26；台股 12/15 跌 926 點守 36,000 點（台指期夜盤定版未取得，晚間約 36,074 點）。今日 12/16 台指期結算，先看 36,000 點與台積電 2,000 元能否守住，不要急著把反彈當反轉。\n' +
 '看完大方向，再顧地基：守現金、不追高，檢查預備金與保障缺口。需要苓苓陪你一起聊聊，歡迎私訊我。\n' +
 '我不報明牌，只是想給大家好用的工具。（資訊整理，非投資建議）';
 var done = function () {
