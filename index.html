@@ -302,6 +302,97 @@ html[data-hatch-view="widget"] .refresh-bar{display:none}
 @media(max-width:560px){.refresh-bar{gap:8px;padding:7px 7px 7px 14px;border-radius:20px}.refresh-bar .rb-meta{font-size:11.5px;line-height:1.45}.refresh-btn{font-size:14px;padding:11px 14px;border-radius:14px}}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--mut)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+/* ---------- 收盤定版補正：那斯達克突出、導覽不被浮動列遮擋、手機首屏 ---------- */
+.tk.key{background:#fff;border:2px solid var(--accent);box-shadow:0 10px 24px -16px rgba(201,79,109,.65)}
+.tk.key small{color:#a03a56}
+.tk.key b{font-size:26px}
+.chips{z-index:70}
+html{scroll-padding-top:92px;scroll-padding-bottom:128px}
+section{scroll-margin-top:92px}
+#reserve,#checkup,#actions,#tools{scroll-margin-top:92px}
+@media(max-width:560px){
+  .hero{padding:14px 16px 18px}
+  .hero-in{display:flex;flex-direction:column}
+  .toprow{order:1;gap:8px}
+  .brand{font-size:13px}
+  .datetag{font-size:11.5px;padding:5px 10px;line-height:1.45}
+  .light-row{order:2;margin-top:14px;gap:14px;flex-wrap:nowrap}
+  .lamp{width:66px;height:66px}
+  .lamp svg{width:34px;height:34px}
+  .verdict small{font-size:11.5px;letter-spacing:.14em;line-height:1.5}
+  .verdict h1{font-size:46px}
+  .oneline{order:3;margin-top:12px;font-size:15px;line-height:1.55}
+  .positioning{order:4;margin-top:12px;padding:9px 12px;font-size:13.5px}
+  .ticker{order:5;margin-top:14px;gap:8px}
+  .tk{padding:10px 12px}
+  .tk b{font-size:20px}
+  .tk.key b{font-size:23px}
+  .meter{order:6;margin-top:16px}
+  .hero-actions{order:7;margin-top:16px;flex-wrap:nowrap;position:relative}
+  .hero-actions .btn{flex:1 1 0;padding:11px 6px;font-size:13.5px;min-height:44px;text-align:center;justify-content:center;white-space:nowrap}
+  .hero-actions .copied{position:absolute;right:2px;top:-22px}
+  .chips{gap:6px;padding:10px 2px 8px}
+  .chips a{padding:8px 13px;font-size:13.5px;min-height:38px}
+  .refresh-bar{z-index:60}
+}
+
+/* ---------- 首屏更新按鈕 + hero 壓縮（導覽與浮動列不重疊） ---------- */
+.toprow .datetag{flex:1 1 400px}
+.top-refresh{flex:none;border:0;cursor:pointer;font:inherit;font-weight:900;font-size:15px;border-radius:999px;
+padding:11px 20px;min-height:46px;background:var(--accent);color:#fff;white-space:nowrap;
+box-shadow:0 10px 22px -12px rgba(201,79,109,.8)}
+.top-refresh:active{transform:scale(.98)}
+.hero{padding:18px 20px 20px}
+.light-row{margin-top:18px}
+.lamp{width:88px;height:88px}.lamp svg{width:44px;height:44px}
+.verdict h1{font-size:clamp(46px,11vw,72px)}
+.oneline{margin-top:14px}
+.positioning{margin-top:14px;padding:10px 20px}
+.meter{margin-top:16px}
+.hero-actions{margin-top:18px}
+.ticker{margin-top:18px}
+.tk{padding:10px 14px}.tk b{font-size:20px}.tk.key b{font-size:24px}
+@media(max-width:560px){
+  .hero{padding:12px 16px 14px}
+  .brand{flex-basis:100%}
+  .toprow .datetag{flex:1 1 0;font-size:11px;padding:5px 10px;line-height:1.45}
+  .top-refresh{font-size:14px;padding:10px 15px;min-height:44px}
+  .light-row{margin-top:10px}
+  .lamp{width:56px;height:56px}.lamp svg{width:28px;height:28px}
+  .verdict small{font-size:11px}
+  .verdict h1{font-size:40px}
+  .oneline{margin-top:10px;font-size:14px;line-height:1.5}
+  .positioning{margin-top:10px;padding:8px 10px;font-size:13px}
+  .ticker{margin-top:12px}
+  .tk{padding:8px 10px}.tk small{font-size:11px}.tk b{font-size:18px}.tk.key b{font-size:21px}.tk span{font-size:12px}
+  .meter{margin-top:12px}
+  .hero-actions{margin-top:12px}
+  .hero-actions .btn{min-height:40px;padding:9px 6px}
+  .chips{padding:8px 2px 6px}
+  .chips a{padding:7px 12px;min-height:36px;font-size:13px}
+  .refresh-bar{padding:6px 6px 6px 14px}
+  .refresh-btn{min-height:44px;padding:10px 14px}
+}
+
+@media(max-width:560px){
+  .hero{padding:10px 16px 12px}
+  .toprow{gap:6px}
+  .toprow .datetag{font-size:10.5px;line-height:1.4;padding:5px 9px}
+  .top-refresh{font-size:13.5px;padding:9px 13px;min-height:42px}
+  .light-row{margin-top:8px}
+  .lamp{width:48px;height:48px}.lamp svg{width:24px;height:24px}
+  .verdict h1{font-size:36px}
+  .oneline{margin-top:8px;font-size:13.5px;line-height:1.45}
+  .positioning{margin-top:8px;padding:7px 10px;font-size:12.5px;line-height:1.5}
+  .ticker{margin-top:10px;gap:7px}
+  .tk{padding:6px 10px}.tk small{font-size:10.5px}.tk b{font-size:17px;margin-top:1px}.tk.key b{font-size:20px}.tk span{font-size:11.5px}
+  .meter{margin-top:10px}.meter-head{font-size:11.5px;margin-bottom:6px}.bar{height:10px}
+  .hero-actions{margin-top:10px}
+  .hero-actions .btn{min-height:38px;padding:8px 6px;font-size:13px}
+  .chips{padding:6px 2px 4px;gap:5px}
+  .chips a{padding:6px 11px;min-height:34px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -313,7 +404,7 @@ html[data-hatch-view="widget"] .refresh-bar{display:none}
   <div class="w-rows">
     <div class="w-row"><span>加權指數</span><b class="num down">36,102 ▼2.50%</b></div>
     <div class="w-row"><span>那斯達克</span><b class="num down">23,106 ▼0.87%</b></div>
-    <div class="w-row"><span>費城半導體</span><b class="num down">約 8,840 ▼約0.5%</b></div>
+    <div class="w-row"><span>費城半導體</span><b class="num down">8,840.19 ▼0.52%</b></div>
     <div class="w-row"><span>方向強度</span><b class="num">16 / 100 · 偏空</b></div>
   </div>
 </section>
@@ -322,7 +413,8 @@ html[data-hatch-view="widget"] .refresh-bar{display:none}
 <div class="hero-in">
 <div class="toprow">
 <div class="brand">苓苓的財商基地 · 每日股市<span>大方向</span></div>
-<div class="datetag">資料時間：2026-12-16 05:25（台北時間）更新 · 美股 12/15 定版收盤 · 台股 12/15 收盤（12/16 尚未開盤）</div>
+<div class="datetag">資料時間：2026-12-16 05:25（台北時間）更新 · 美股 12/15 定版收盤 · 台股 12/15 收盤（12/16 尚未開盤）· 每天收盤自動更新</div>
+<button class="top-refresh" id="topRefreshBtn" type="button">更新到最新收盤</button>
 </div>
 
 <div class="light-row">
@@ -351,9 +443,9 @@ html[data-hatch-view="widget"] .refresh-bar{display:none}
 </div>
 
 <div class="ticker" aria-label="關鍵指標速覽">
+<div class="tk key"><small>那斯達克 · 美股</small><b class="num">23,106.43</b><span class="down num">▼ 202.32 點 · -0.87%</span></div>
 <div class="tk"><small>加權指數 · 台股</small><b class="num">36,102</b><span class="down num">▼ 2.50%</span></div>
-<div class="tk"><small>那斯達克 · 美股</small><b class="num">23,106</b><span class="down num">▼ 0.87%</span></div>
-<div class="tk"><small>費城半導體</small><b class="num">約 8,840</b><span class="down num">▼ 約 0.5%</span></div>
+<div class="tk"><small>費城半導體 · 美股</small><b class="num">8,840.19</b><span class="down num">▼ 45.89 點 · -0.52%</span></div>
 <div class="tk"><small>VIX 恐慌指數</small><b class="num">25.26</b><span class="up num">▲ 0.65</span></div>
 </div>
 </div>
@@ -371,11 +463,11 @@ html[data-hatch-view="widget"] .refresh-bar{display:none}
 <div class="overview" aria-label="八大指標總覽">
 <a class="ov key" href="#tw"><small>加權指數 <i>台股</i></small><b class="num">36,102</b><span class="down num">▼ 926 點 · -2.50%</span></a>
 <a class="ov" href="#tw"><small>櫃買指數 <i>台股</i></small><b class="num">280.77</b><span class="down num">▼ 6.21 點 · -2.16%</span></a>
-<a class="ov" href="#tw"><small>台指期夜盤 <i>期貨</i></small><b class="num">定版未取得</b><span class="num">晚間約 36,074 點</span></a>
+<a class="ov" href="#tw"><small>台指期夜盤 <i>期交所定版</i></small><b class="num">35,788</b><span class="down num">▼ 196 點 · -0.54%</span></a>
 <a class="ov key" href="#us"><small>那斯達克 <i>美股</i></small><b class="num">23,106</b><span class="down num">▼ 202 點 · -0.87%</span></a>
 <a class="ov" href="#us"><small>道瓊工業 <i>美股</i></small><b class="num">47,714</b><span class="down num">▼ 786 點 · -1.62%</span></a>
 <a class="ov" href="#us"><small>S&amp;P 500 <i>美股</i></small><b class="num">6,893</b><span class="down num">▼ 91 點 · -1.30%</span></a>
-<a class="ov" href="#us"><small>費城半導體 <i>美股</i></small><b class="num">約 8,840</b><span class="down num">▼ 約 0.5%</span></a>
+<a class="ov" href="#us"><small>費城半導體 <i>12/15 定版</i></small><b class="num">8,840.19</b><span class="down num">▼ 45.89 點 · -0.52%</span></a>
 <a class="ov" href="#us"><small>羅素 2000 <i>美股</i></small><b class="num">2,585.55</b><span class="down num">▼ 1.34%</span></a>
 </div>
 </section>
@@ -414,10 +506,10 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <p class="note">12/15 收盤，中小型股同步走弱，賣壓不只在權值股。</p>
 </article>
 <article class="card">
-<div class="label">台指期夜盤 <span class="when">12/15 夜盤 · 定版未取得</span></div>
-<div class="big num">約 36,074</div>
-<div class="delta up num">晚間約 +90 點（較日盤 35,967）</div>
-<p class="note">夜盤定版收盤公開來源未取得，不編造收盤點位；已驗證盤中區間 35,730–36,448，晚間約 36,074 點。今日 12/16 為台指期結算日，先看 36,000 點能否守住。</p>
+<div class="label">台指期夜盤 <span class="when">12/15 夜盤收盤・期交所定版</span></div>
+<div class="big num">35,788</div>
+<div class="delta down num">▼ 196 點（-0.54%）</div>
+<p class="note">期交所定版收盤；夜盤高 36,448、低 35,730。夜盤收盤已在 36,000 點下方，今日 12/16 為台指期結算日，開盤先看能否站回 36,000 點。</p>
 </article>
 <article class="card">
 <div class="label">美元兌台幣 <span class="when">12/15 盤中</span></div>
@@ -469,9 +561,9 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <article class="card"><div class="label">S&amp;P 500 <span class="when">美股大盤</span></div><div class="big num">6,893.46</div>
 <div class="delta down num">▼ 91.12 點（-1.30%）</div>
 <p class="note">連續兩日收在 7,000 點下方；需收回 7,000 點，風險偏好才算修復。</p></article>
-<article class="card"><div class="label">費城半導體 SOX <span class="when">與台股連動最深</span></div><div class="big num">約 8,840</div>
-<div class="delta down num">▼ 約 0.5%</div>
-<p class="note">12/15 收盤前最後讀值（約值）；半導體仍偏弱，台股電子股先看台積電 2,000 元能否守住。</p></article>
+<article class="card"><div class="label">費城半導體 SOX <span class="when">與台股連動最深</span></div><div class="big num">8,840.19</div>
+<div class="delta down num">▼ 45.89 點（-0.52%）</div>
+<p class="note">12/15 定版收盤；半導體仍偏弱，台股電子股先看台積電 2,000 元能否守住。</p></article>
 <article class="card"><div class="label">羅素 2000 <span class="when">小型股 · 美國內需溫度</span></div><div class="big num">2,585.55</div>
 <div class="delta down num">▼ 1.34%</div>
 <p class="note">小型股對利率最敏感，再緊縮的示警讓借貸成本壓力延續。</p></article>
@@ -509,7 +601,7 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <div class="ladder">
 <div class="rung"><div><span class="lv num">37,000 – 37,028</span><small>上方套牢賣壓區</small></div><span class="tag tag-r">壓力</span></div>
 <div class="rung"><div><span class="lv num">36,681</span><small>第一道壓力；站回 5 日均線才談止跌</small></div><span class="tag tag-r">壓力</span></div>
-<div class="rung now"><div><span class="lv num">36,102</span><small>12/15 收盤（台指期夜盤定版未取得，晚間約 36,074）</small></div><span class="tag tag-now">現在</span></div>
+<div class="rung now"><div><span class="lv num">36,102</span><small>12/15 收盤（台指期夜盤定版收 35,788 點，▼ 196 點、-0.54%）</small></div><span class="tag tag-now">現在</span></div>
 <div class="rung"><div><span class="lv num">35,980 – 36,000</span><small>第一道支撐，今日結算日先看這裡</small></div><span class="tag tag-s">支撐</span></div>
 <div class="rung"><div><span class="lv num">35,442</span><small>波段低點；跌破代表回檔升級</small></div><span class="tag tag-s">支撐</span></div>
 </div>
@@ -521,7 +613,7 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <div class="sec-head"><h2>為什麼今天偏空？</h2><p>防守優先 — 五個訊號，四個讓市場降溫</p></div>
 <div class="why"><ul>
 <li><span class="dot dot-d" aria-hidden="true"></span><b>美股尾盤賣壓</b>：連續第二天早盤反彈、尾盤賣壓擴大；核心 PPI 偏熱＋紐約聯準銀行總裁 Williams 明示明年可能再緊縮，壓過甲骨文財報利多，道瓊連跌 5 日並轉為今年以來負報酬。</li>
-<li><span class="dot dot-d" aria-hidden="true"></span><b>台股開盤前壓力仍在</b>：12/15 跌 926 點守 36,000 點，今晚美股再跌；台指期夜盤定版未取得（盤中區間 35,730–36,448，晚間約 36,074 點）。今日 12/16 為結算日，先看 36,000 點與台積電 2,000 元能否守住。</li>
+<li><span class="dot dot-d" aria-hidden="true"></span><b>台股開盤前壓力仍在</b>：12/15 跌 926 點守 36,000 點，今晚美股再跌；台指期夜盤定版收 35,788 點（▼ 196 點、-0.54%，夜盤高 36,448、低 35,730）。今日 12/16 為結算日，先看能否站回 36,000 點、台積電 2,000 元能否守住。</li>
 <li><span class="dot dot-d" aria-hidden="true"></span><b>法人資金流出</b>：12/15 三大法人合計賣超 298.43 億元（外資賣超 89.77 億、投信賣超 213.99 億、自營商買超 5.33 億），外資台指期淨空單 93,429 口。</li>
 <li><span class="dot dot-d" aria-hidden="true"></span><b>恐慌與美元</b>：VIX 25.26（+0.65）、仍明顯高於 20，美元指數約 105.9 處約 21 個月高位附近，新台幣約 33.16–33.18 元。</li>
 <li><span class="dot dot-a" aria-hidden="true"></span><b>唯一緩衝</b>：甲骨文財報利多一度支撐早盤反彈、台積電守住 2,000 元；但反彈守不住尾盤，就還不能當反轉。</li>
@@ -631,7 +723,7 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 </div>
 
 <footer>
-資料來源：公開市場收盤報導與報價（美股 12/15 定版收盤、台股 12/15 收盤；台指期 12/15 夜盤定版收盤公開來源未取得，僅列已驗證盤中區間與晚間約值）。資料時間：2026-12-16 05:25（台北時間）更新；「我的資產追蹤」為台股 12/15 收盤、美股 12/15 收盤快照。
+資料來源：公開市場收盤報導與報價（美股 12/15 定版收盤、台股 12/15 收盤；台指期 12/15 夜盤為期交所定版收盤 35,788 點（▼ 196 點、-0.54%））。資料時間：2026-12-16 05:25（台北時間）更新；「我的資產追蹤」為台股 12/15 收盤、美股 12/15 收盤快照。
 本頁由苓苓的財商基地整理：我不報明牌，只是想給大家好用的工具，不建議買賣個股。本頁為公開資訊整理，<b>非投資建議</b>，不保證獲利；保障與資產配置請依個人狀況評估，數字為每日快照，非盤中即時行情。
 </footer>
 </div>
@@ -642,12 +734,14 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 </div>
 
 <script>
-document.getElementById('refreshBtn').addEventListener('click', function () {
+['refreshBtn', 'topRefreshBtn'].forEach(function (id) {
+document.getElementById(id).addEventListener('click', function () {
 location.search = '?t=' + Date.now().toString();
+});
 });
 document.getElementById('copyBtn').addEventListener('click', function () {
 var text = '每日股市大方向：偏空、防守優先（方向強度 16/100）\n' +
-'今日重點：美股連續第二天早盤反彈、尾盤賣壓擴大，那斯達克收 23,106.43 點（-0.87%）、道瓊連跌 5 日（-1.62%），VIX 25.26；台股 12/15 跌 926 點守 36,000 點（台指期夜盤定版未取得，晚間約 36,074 點）。今日 12/16 台指期結算，先看 36,000 點與台積電 2,000 元能否守住，不要急著把反彈當反轉。\n' +
+'今日重點：美股連續第二天早盤反彈、尾盤賣壓擴大，那斯達克收 23,106.43 點（-0.87%）、道瓊連跌 5 日（-1.62%），VIX 25.26；台股 12/15 跌 926 點守 36,000 點（台指期夜盤定版收 35,788 點，▼ 196 點、-0.54%）。今日 12/16 台指期結算，先看 36,000 點與台積電 2,000 元能否守住，不要急著把反彈當反轉。\n' +
 '看完大方向，再顧地基：守現金、不追高，檢查預備金與保障缺口。需要苓苓陪你一起聊聊，歡迎私訊我。\n' +
 '我不報明牌，只是想給大家好用的工具。（資訊整理，非投資建議）';
 var done = function () {
