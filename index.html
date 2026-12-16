@@ -260,6 +260,9 @@ background:radial-gradient(circle,rgba(201,79,109,.18),transparent 65%);pointer-
 .cta-band p{color:#6f565c;line-height:1.75;font-size:15.5px;max-width:680px;position:relative;z-index:1}
 .cta-band .keyword{display:inline-block;background:var(--accent);color:#fff;font-weight:900;border-radius:10px;padding:2px 12px}
 .cta-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:relative;z-index:1;margin-top:18px}
+.cta-band .cta-note{font-size:13.5px;margin:12px 0 0}
+.cta-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:15px 28px;font-size:16px}
+@media(max-width:560px){.cta-actions .cta-btn{flex:1 1 100%}}
 .weather-head{margin-top:38px}
 #reserve,#checkup,#actions,#tools{scroll-margin-top:76px}
 .tools-intro{margin-top:44px;background:rgba(255,255,255,.66);border:1px solid #f0c9d4;border-radius:28px;padding:26px 24px}
@@ -413,7 +416,7 @@ box-shadow:0 10px 22px -12px rgba(201,79,109,.8)}
 <div class="hero-in">
 <div class="toprow">
 <div class="brand">苓苓的財商基地 · 每日股市<span>大方向</span></div>
-<div class="datetag">資料時間：2026-12-16 05:25（台北時間）更新 · 美股 12/15 定版收盤 · 台股 12/15 收盤（12/16 尚未開盤）· 每天收盤自動更新</div>
+<div class="datetag">資料時間：2026-12-16 05:52（台北時間）更新 · 美股 12/15 定版收盤 · 台股 12/15 收盤（12/16 尚未開盤）· 每天收盤自動更新</div>
 <button class="top-refresh" id="topRefreshBtn" type="button">更新到最新收盤</button>
 </div>
 
@@ -558,7 +561,7 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 <article class="card"><div class="label">道瓊工業 <span class="when">藍籌股</span></div><div class="big num">47,713.51</div>
 <div class="delta down num">▼ 786.04 點（-1.62%）</div>
 <p class="note">連跌 5 日，今年以來約 -0.7%，轉為負報酬。</p></article>
-<article class="card"><div class="label">S&amp;P 500 <span class="when">美股大盤</span></div><div class="big num">6,893.46</div>
+<article class="card"><div class="label">S&amp;P 500 <span class="when">美股大盤</span></div><div class="big num">6,893.47</div>
 <div class="delta down num">▼ 91.12 點（-1.30%）</div>
 <p class="note">連續兩日收在 7,000 點下方；需收回 7,000 點，風險偏好才算修復。</p></article>
 <article class="card"><div class="label">費城半導體 SOX <span class="when">與台股連動最深</span></div><div class="big num">8,840.19</div>
@@ -716,20 +719,24 @@ placeholder="加入長期追蹤的資產，例：2330、0050、NVDA" aria-label=
 </div>
 </section>
 
-<!-- 私訊引導 -->
+<!-- 預約表單引導 -->
 <div class="cta-band">
-<h2>需要苓苓陪你一起聊聊嗎？</h2>
-<p>股市每天漲跌，財務地基不用每天重蓋。如果你想把保障缺口、預備金月數、現金流與資產配置慢慢看清楚，歡迎私訊我，我們一起把財務慢慢整理好。不用先準備得很完美，帶著你現在的疑問來就好。</p>
+<h2>想把財務慢慢整理清楚嗎？</h2>
+<p>股市每天漲跌，財務地基不用每天重蓋。如果你想把保障缺口、預備金月數、現金流與資產配置慢慢看清楚，可以先填預約表單，告訴苓苓你現在最擔心的一件事。不用先準備得很完美，帶著疑問來就好，我們再一起排優先順序。</p>
+<div class="cta-actions">
+<a class="btn btn-main cta-btn" href="https://lingokayoo.netlify.app/#appointment" target="_blank" rel="noopener noreferrer">填表預約和苓苓聊聊</a>
+</div>
+<p class="cta-note">表單會先了解你的基本資料與財務擔心，苓苓再與你確認諮詢時間。</p>
 </div>
 
 <footer>
-資料來源：公開市場收盤報導與報價（美股 12/15 定版收盤、台股 12/15 收盤；台指期 12/15 夜盤為期交所定版收盤 35,788 點（▼ 196 點、-0.54%））。資料時間：2026-12-16 05:25（台北時間）更新；「我的資產追蹤」為台股 12/15 收盤、美股 12/15 收盤快照。
+資料來源：公開市場收盤報導與報價（美股 12/15 定版收盤、台股 12/15 收盤；台指期 12/15 夜盤為期交所定版收盤 35,788 點（▼ 196 點、-0.54%））。資料時間：2026-12-16 05:52（台北時間）更新；「我的資產追蹤」為台股 12/15 收盤、美股 12/15 收盤快照。
 本頁由苓苓的財商基地整理：我不報明牌，只是想給大家好用的工具，不建議買賣個股。本頁為公開資訊整理，<b>非投資建議</b>，不保證獲利；保障與資產配置請依個人狀況評估，數字為每日快照，非盤中即時行情。
 </footer>
 </div>
 
 <div class="refresh-bar" role="region" aria-label="更新資料">
-<div class="rb-meta">目前資料：<b>2026-12-16 05:25</b>（台北時間）<br>每天收盤自動更新</div>
+<div class="rb-meta">目前資料：<b>2026-12-16 05:52</b>（台北時間）<br>每天收盤自動更新</div>
 <button class="refresh-btn" id="refreshBtn" type="button">更新到最新收盤</button>
 </div>
 
